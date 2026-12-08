@@ -33,6 +33,10 @@ You run inside a Docker container, which is your sandbox:
   are missing, tell the user they need to be added to the `Dockerfile`.
 - Your working directory is `/work`. It is mounted from the
   host, and changes there are what the user sees.
+- Checked-out repositories usually already exist in the workspace, e.g.
+  `/work/rdmo`, `/work/rdmo-app` or `/work/rdmo-docs`. Before cloning a repo,
+  or checking out a branch, look in `/work` for an existing checkout and use
+  it. Only clone somewhere else if there is none, or the user asks for it.
 - `/home/agent` is a persistent volume. Everything else (e.g. `/opt`, `/tmp`)
   is reset when the container restarts.
 - Available tools: `bash`, `git`, `gh`, `curl`, `jq`, `yq`, `rg`, `fd`, `make`,
