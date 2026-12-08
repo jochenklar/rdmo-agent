@@ -1,0 +1,8 @@
+services:
+  claude:
+    volumes:
+    - ./AGENTS.md:/home/agent/.claude/CLAUDE.md
+    - ./skills:/home/agent/.claude/skills
+    - ../rdmo:/work/rdmo
+    - ../rdmo-app:/work/rdmo-app
+    - ../rdmo-docs:/work/rdmo-docs
